@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics Dashboard</title>
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <div class="dash-container">
+    <header class="dash-header">
+      <h1>Analytics Overview</h1>
+      <a href="index.html" target="_blank" style="color: var(--accent); font-weight:600;">View Public Page ↗</a>
+    </header>
+
+    <section class="metrics-grid">
+      <div class="metric-card">
+        <div class="metric-label">Total Views</div>
+        <div id="m-total-views" class="metric-value">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Total Clicks</div>
+        <div id="m-total-clicks" class="metric-value">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Today's Views</div>
+        <div id="m-today-views" class="metric-value">0</div>
+      </div>
+      <div class="metric-card">
+        <div class="metric-label">Today's Clicks</div>
+        <div id="m-today-clicks" class="metric-value">0</div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3 style="margin-bottom: 1rem;">7-Day Activity (Views vs Clicks)</h3>
+        <canvas id="daily-chart" style="width: 100%; height: 220px;"></canvas>
+      </div>
+
+      <div class="chart-card">
+        <h3 style="margin-bottom: 1rem;">Devices</h3>
+        <div id="dist-devices"></div>
+      </div>
+    </section>
+
+    <section class="charts-grid">
+      <div class="chart-card">
+        <h3>Browsers</h3>
+        <div id="dist-browsers"></div>
+      </div>
+      <div class="chart-card">
+        <h3>Top Countries</h3>
+        <div id="dist-countries"></div>
+      </div>
+    </section>
+
+    <section class="charts-grid" style="grid-template-columns: 1fr;">
+      <div class="chart-card">
+        <h3>Top Performing Links</h3>
+        <table class="data-table">
+          <thead>
+            <tr><th>Title</th><th>Destination</th><th>Clicks</th></tr>
+          </thead>
+          <tbody id="top-links-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

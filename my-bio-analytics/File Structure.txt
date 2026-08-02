@@ -1,0 +1,23 @@
+my-bio-analytics/
+├── public/                     # Static files served directly by Cloudflare Pages
+│   ├── index.html              # Public Link-in-Bio Page
+│   ├── dashboard.html          # Real-time Analytics Dashboard Page
+│   ├── css/
+│   │   ├── variables.css       # Design tokens (colors, typography, spacing)
+│   │   ├── global.css          # Reset, animations & layout primitives
+│   │   ├── public.css          # Public page styles & link cards
+│   │   └── dashboard.css   # Dashboard layout & metric grid styles
+│   └── js/
+│       ├── public.js           # Page view logger & link fetching
+│       ├── chart.js            # Vanilla HTML5 Canvas Chart Engine
+│       └── dashboard.js        # Analytics updater & renderer
+├── functions/                  # Cloudflare Pages Functions (Edge Backend)
+│   ├── api/
+│   │   ├── links.js            # GET /api/links - Fetches active link cards
+│   │   ├── track.js            # POST /api/track - Records page views
+│   │   └── analytics.js        # GET /api/analytics - Aggregate metrics
+│   └── r/
+│       └── [id].js             # GET /r/:id - Handles click tracking & redirect
+└── database/
+    ├── schema.sql              # D1 Database initialization script
+    └── seed.sql                # Initial seed data for deployment testing
